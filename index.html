@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSI MODO KAZE - V3</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a0f1d; /* Fundo rosa escuro profundo */
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container, .login-container {
+            background-color: #2e1e33; /* Containers em tom de rosa arroxeado */
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3); /* Sombra rosa suave */
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 {
+            color: #ff69b4; /* Rosa Choque */
+            margin-bottom: 15px;
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        p {
+            color: #d8b4fe; /* Rosa arroxeado claro */
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            text-align: left;
+            font-weight: bold;
+            color: #ffb6c1; /* Rosa claro */
+        }
+        select, input[type="password"], button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+        select, input[type="password"] {
+            background-color: #4c3552; /* Tom mais escuro para input */
+            color: white;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        input[type="password"]:focus, select:focus {
+            outline: none;
+            border-color: #ff69b4; /* Borda rosa no foco */
+        }
+        button {
+            background-color: #ff69b4; /* Botão Rosa Choque */
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background-color: #ff1493; /* Rosa Profundo no hover */
+        }
+        .btn-dicas {
+            background-color: transparent;
+            color: #ffb6c1; /* Rosa claro */
+            border: 2px dashed #ffb6c1;
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            margin-top: 5px;
+            margin-bottom: 0;
+            width: 100%;
+        }
+        .btn-dicas:hover {
+            background-color: rgba(255, 182, 193, 0.1);
+        }
+        .dicas-box {
+            display: none;
+            background-color: #4c3552;
+            border: 2px solid #ffb6c1;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 15px;
+            color: #ffb6c1;
+            font-weight: bold;
+            font-size: 13px;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+        .brand-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        .brand-container select {
+            margin-bottom: 0;
+            flex: 1;
+        }
+        .btn-recado {
+            display: none;
+            background-color: #ffb6c1; /* Rosa claro */
+            color: #1a0f1d;
+            padding: 12px 15px;
+            border-radius: 5px;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .btn-recado:hover {
+            background-color: #ff69b4; /* Rosa choque no hover */
+            color: white;
+        }
+        .result-box {
+            background-color: #4c3552;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #6d4c75; /* Borda sutil rosa/roxa */
+            padding-bottom: 5px;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .value {
+            color: #ff69b4; /* Valores em Rosa Choque */
+            font-weight: bold;
+        }
+        .vip-tag {
+            color: #ffb6c1 !important; /* Rosa claro para tag VIP */
+            font-weight: bold;
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1.5s infinite;
+        }
+        .recado-box {
+            display: none;
+            background-color: #4c3552;
+            border: 2px solid #ffb6c1;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            color: #ffb6c1;
+            font-weight: bold;
+            font-size: 13px;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+        .error-msg {
+            color: #ff1493; /* Rosa profundo para erro */
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+            font-size: 14px;
+        }
+        
+        .habilidade-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .habilidade-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 15px;
+            text-transform: uppercase;
+            color: #d8b4fe; /* Rosa arroxeado claro */
+            letter-spacing: 1px;
+        }
+        .btn-toggle {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .btn-toggle:last-child {
+            margin-bottom: 0;
+        }
+        .btn-toggle.inactive {
+            background-color: #6d4c75; /* Tom mais escuro e opaco */
+            color: #ffb6c1;
+        }
+        .btn-toggle.active {
+            background-color: #ff69b4; /* Rosa Choque Ativo */
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.6); /* Brilho rosa */
+        }
+
+        .creditos-container {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed #6d4c75;
+        }
+        .btn-creditos {
+            background-color: transparent;
+            color: #ffb6c1;
+            border: 1px solid #6d4c75;
+            padding: 8px 15px;
+            font-size: 13px;
+            width: auto;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .btn-creditos:hover {
+            background-color: #4c3552;
+            color: #ffffff;
+        }
+        .creditos-texto {
+            display: none;
+            font-size: 14px;
+            color: #ffb6c1; /* Rosa claro */
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            background-color: #ff69b4; /* Toast Rosa Choque */
+            color: white;
+            font-weight: bold;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
+            font-size: 16px;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="toast" class="toast-notification">ativado com sucesso, aproveite 💖</div>
+
+<div id="login-container" class="login-container">
+    <h1>SENSI MODO KAZE - V3</h1>
+    
+    <label for="modoDispositivo" style="text-align: center; color: #ffb6c1; font-size: 14px;">Escolha o Modo do Sistema:</label>
+    <select id="modoDispositivo">
+        <option value="cell">📱 MODO CELULAR (CELL)</option>
+        <option value="pc">🖥️ MODO EMULADOR (PC)</option>
+    </select>
+
+    <p>Para liberar o Gerador de Sensi, insira a senha exclusiva abaixo:</p>
+    <input type="password" id="password" placeholder="Digite a senha de acesso..." onkeydown="checarTecla(event)">
+    <button onclick="verificarSenha()">Entrar no Sistema</button>
+    
+    <button class="btn-dicas" onclick="toggleDicas()">dicas pra dar mais capa 🍓</button>
+    
+    <div id="dicasBox" class="dicas-box">
+        NO FREE FIRE NA PARTE DA SENSIBILIDADE TEM QUE TAR NO PADRÃO!, TODAS AS SENSI!! AI VC BOTA O GRÁFICO NO SUAVE É O FPS NO ALTO
+    </div>
+
+    <div id="error-msg" class="error-msg">❌ Senha Incorreta! Tente novamente.</div>
+</div>
+
+<div id="app-container" class="container" style="display: none;">
+    <h1>SENSI MODO KAZE - V3</h1>
+    
+    <label for="brand">Modelo do Dispositivo / Configuração:</label>
+    <div class="brand-container">
+        <select id="brand" onchange="alterarSensi()">
+            <option value="samsung">Samsung (Galaxy)</option>
+            <option value="motorola">Motorola (Moto G / Edge)</option>
+            <option value="xiaomi">Xiaomi (Redmi / POCO)</option>
+            <option value="iphone">iPhone (iOS)</option>
+            <option value="realme">Realme</option>
+            <option value="infinix">Infinix</option>
+            <option value="oppo">Oppo</option>
+            <option value="pc_vermelho">🖥️ Sensibilidade PC - Full Vermelho 2026</option>
+            <option value="vip">⭐ VIP - Sensi Atualizada</option>
+        </select>
+        <button id="btnRecado" class="btn-recado" onclick="toggleRecado()">Recado</button>
+    </div>
+
+    <div id="recadoBox" class="recado-box">
+        MINHA MULHER QUE FEZ ESSA ATUALIZAÇÃO!! SIM BUT ELA JOGA MELHOR QUE VC! KKKK🤣
+    </div>
+
+    <div class="result-box">
+        <div class="result-item"><span>Geral:</span> <span id="geral" class="value">0</span></div>
+        <div class="result-item"><span>Ponto Vermelho (Red Dot):</span> <span id="reddot" class="value">0</span></div>
+        <div class="result-item"><span>Mira 2x:</span> <span id="mira2x" class="value">0</span></div>
+        <div class="result-item"><span>Mira 4x:</span> <span id="mira4x" class="value">0</span></div>
+        <div class="result-item"><span>Mira Francotirador (AWM):</span> <span id="awm" class="value">0</span></div>
+        <div class="result-item"><span>Visão Livre / Olhadinha:</span> <span id="olhadinha" class="value">0</span></div>
+        <div class="result-item" style="margin-top: 10px; color: #ffb6c1;"><span>Botão de Atirar:</span> <span id="botao" class="value" style="color: #ffffff;">0%</span></div>
+        <div class="result-item" style="color: #ff69b4;"><span>DPI / Configuração:</span> <span id="dpi" class="value" style="color: #ff69b4;">0</span></div>
+    </div>
+    
+    <div class="habilidade-container">
+        <div class="habilidade-label">anti ban e blacklist</div>
+        <button id="toggleAntiBan" class="btn-toggle inactive" onclick="toggleAntiBan()">Desativado</button>
+
+        <div class="habilidade-label">hs pescoço 🍓</div>
+        <button id="toggleHSPescoco" class="btn-toggle inactive" onclick="toggleHSPescoco()">Desativado</button>
+
+        <div class="habilidade-label">habilidade do kaze</div>
+        <button id="toggleKaze" class="btn-toggle inactive" onclick="toggleHabilidade()">Desativado</button>
+    </div>
+    
+    <div id="vipText" class="vip-tag" style="margin-top: 20px;">💖 SENSI ATUALIZADA DO REI KAZE 💖</div>
+
+    <div class="creditos-container">
+        <button class="btn-creditos" onclick="mostrarCreditos()">Créditos</button>
+        <div id="textoCreditos" class="creditos-texto">criadores: davi, Bella.</div>
+    </div>
+</div>
+
+<script>
+    const bancoSensi = {
+        samsung:  { geral: 162, reddot: 148, mira2x: 135, mira4x: 122, awm: 55, olhadinha: 78, botao: "48%", dpi: "580" },
+        motorola: { geral: 178, reddot: 155, mira2x: 142, mira4x: 128, awm: 58, olhadinha: 82, botao: "50%", dpi: "600" },
+        xiaomi:   { geral: 155, reddot: 142, mira2x: 130, mira4x: 118, awm: 52, olhadinha: 75, botao: "49%", dpi: "560" },
+        iphone:   { geral: 152, reddot: 138, mira2x: 125, mira4x: 112, awm: 48, olhadinha: 70, botao: "47%", dpi: "Não alterar" },
+        realme:   { geral: 168, reddot: 152, mira2x: 138, mira4x: 125, awm: 56, olhadinha: 80, botao: "51%", dpi: "590" },
+        infinix:  { geral: 185, reddot: 160, mira2x: 145, mira4x: 132, awm: 60, olhadinha: 85, botao: "53%", dpi: "620" },
+        oppo:     { geral: 172, reddot: 154, mira2x: 141, mira4x: 127, awm: 57, olhadinha: 81, botao: "50%", dpi: "585" },
+        pc_vermelho: { geral: 142, reddot: 138, mira2x: 135, mira4x: 132, awm: 85, olhadinha: 110, botao: "Ajuste Mouse", dpi: "Padrão Emulator" },
+        vip:      { geral: 160, reddot: 134, mira2x: 146, mira4x: 167, awm: 142, olhadinha: 200, botao: "40%", dpi: "500" }
+    };
+
+    let habilidadeAtiva = false;
+    let hsPescocoAtivo = false;
+    let antiBanAtivo = false;
+    let timeoutNotificacao;
+
+    function exibirNotificacao(texto) {
+        const toast = document.getElementById('toast');
+        clearTimeout(timeoutNotificacao);
+        
+        toast.innerText = texto;
+        toast.style.display = 'block';
+        
+        timeoutNotificacao = setTimeout(function() {
+            toast.style.display = 'none';
+        }, 4000);
+    }
+
+    function toggleDicas() {
+        const dicasBox = document.getElementById('dicasBox');
+        if (dicasBox.style.display === 'block') {
+            dicasBox.style.display = 'none';
+        } else {
+            dicasBox.style.display = 'block';
+        }
+    }
+
+    function verificarSenha() {
+        const senhaInserida = document.getElementById('password').value;
+        const errorMsg = document.getElementById('error-msg');
+        const modoSelecionado = document.getElementById('modoDispositivo').value;
+        
+        if (senhaInserida === "KAZEV3") {
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+            
+            if(modoSelecionado === 'pc') {
+                document.getElementById('brand').value = 'pc_vermelho';
+            } else {
+                document.getElementById('brand').value = 'samsung';
+            }
+            
+            alterarSensi(); 
+            exibirNotificacao("seja bem vindo 💖✨");
+        } else {
+            errorMsg.style.display = 'block';
+            document.getElementById('password').value = '';
+            document.getElementById('password').focus();
+        }
+    }
+
+    function checarTecla(event) {
+        if (event.key === 'Enter') {
+            verificarSenha();
+        }
+    }
+
+    function alterarSensi() {
+        const brand = document.getElementById('brand').value;
+        const dados = bancoSensi[brand];
+        const vipText = document.getElementById('vipText');
+        const btnRecado = document.getElementById('btnRecado');
+        const recadoBox = document.getElementById('recadoBox');
+
+        if (dados) {
+            document.getElementById('geral').innerText = dados.geral;
+            document.getElementById('reddot').innerText = dados.reddot;
+            document.getElementById('mira2x').innerText = dados.mira2x;
+            document.getElementById('mira4x').innerText = dados.mira4x;
+            document.getElementById('awm').innerText = dados.awm;
+            document.getElementById('olhadinha').innerText = dados.olhadinha;
+            document.getElementById('botao').innerText = dados.botao;
+            document.getElementById('dpi').innerText = dados.dpi;
+        }
+
+        if (brand === 'vip') {
+            vipText.style.display = 'block';
+            btnRecado.style.display = 'block';
+        } else {
+            vipText.style.display = 'none';
+            btnRecado.style.display = 'none';
+            recadoBox.style.display = 'none';
+        }
+    }
+
+    function toggleRecado() {
+        const recadoBox = document.getElementById('recadoBox');
+        if (recadoBox.style.display === 'block') {
+            recadoBox.style.display = 'none';
+        } else {
+            recadoBox.style.display = 'block';
+        }
+    }
+
+    function toggleAntiBan() {
+        const btn = document.getElementById('toggleAntiBan');
+        antiBanAtivo = !antiBanAtivo;
+
+        if (antiBanAtivo) {
+            btn.innerText = "Ativado";
+            btn.className = "btn-toggle active";
+            exibirNotificacao("ativado com sucesso, aproveite 💖");
+        } else {
+            btn.innerText = "Desativado";
+            btn.className = "btn-toggle inactive";
+            document.getElementById('toast').style.display = 'none';
+        }
+    }
+
+    function toggleHSPescoco() {
+        const btn = document.getElementById('toggleHSPescoco');
+        hsPescocoAtivo = !hsPescocoAtivo;
+
+        if (hsPescocoAtivo) {
+            btn.innerText = "Ativado";
+            btn.className = "btn-toggle active";
+            exibirNotificacao("ativado com sucesso, aproveite 💖");
+        } else {
+            btn.innerText = "Desativado";
+            btn.className = "btn-toggle inactive";
+            document.getElementById('toast').style.display = 'none';
+        }
+    }
+
+    function toggleHabilidade() {
+        const btn = document.getElementById('toggleKaze');
+        habilidadeAtiva = !habilidadeAtiva;
+
+        if (habilidadeAtiva) {
+            btn.innerText = "Ativado";
+            btn.className = "btn-toggle active";
+            exibirNotificacao("ativado com sucesso, aproveite 💖");
+        } else {
+            btn.innerText = "Desativado";
+            btn.className = "btn-toggle inactive";
+            document.getElementById('toast').style.display = 'none';
+        }
+    }
+
+    function mostrarCreditos() {
+        const campoCreditos = document.getElementById('textoCreditos');
+        if (campoCreditos.style.display === 'block') {
+            campoCreditos.style.display = 'none';
+        } else {
+            campoCreditos.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
